@@ -26,7 +26,7 @@ const BASE_URL = (process.env.QWEN_BASE_URL ?? 'https://maas.qianwenaiapi.com/co
 const EMBEDDING_MODEL = process.env.QWEN_EMBEDDING_MODEL ?? 'qwen3.7-text-embedding-flash';
 const CHAT_MODEL = process.env.QWEN_CHAT_MODEL ?? 'qwen3.8-flash';
 const SCORE_THRESHOLD = Number(process.env.SCORE_THRESHOLD ?? '0.42') || 0.42;
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'https://ting.alexsun.top')
+const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS ?? 'https://liu-xueting.github.io,https://ting.alexsun.top')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);

@@ -22,7 +22,7 @@ const RAG_DIR = path.join(ROOT, 'rag');
 const INDEX_FILE = path.join(RAG_DIR, 'index.json');
 const VEC_FILE = path.join(RAG_DIR, 'vectors.f32.bin');
 
-const HOST = 'https://ting.alexsun.top';
+const HOST = 'https://liu-xueting.github.io/vitepress-summary/';
 const BASE = '/vitepress-summary/';
 const DEFAULT_MODEL = 'qwen3.7-text-embedding-flash';
 const DEFAULT_BASE_URL = 'https://maas.qianwenaiapi.com/compatible-mode/v1';

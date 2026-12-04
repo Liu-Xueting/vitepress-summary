@@ -12,7 +12,7 @@ import { align } from '@mdit/plugin-align'
 import AutoSidebarPlugin from 'vite-plugin-vitepress-auto-sidebar'
 
 const isDev = process.env.npm_lifecycle_event?.startsWith('dev') ?? false
-const HOST = 'https://ting.alexsun.top'
+const HOST = 'https://liu-xueting.github.io/vitepress-summary/'
 const BASE = '/vitepress-summary/'
 type ThemeConfig = Parameters<typeof defineConfig>[0]
 

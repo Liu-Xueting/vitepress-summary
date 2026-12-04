@@ -39,7 +39,9 @@ npm run rag:build
 | `QWEN_EMBEDDING_MODEL` | `qwen3.7-text-embedding-flash` |
 | `QWEN_CHAT_MODEL` | `qwen3.8-flash` |
 | `SCORE_THRESHOLD` | `0.42`（越小越宽松） |
-| `ALLOWED_ORIGINS` | `https://ting.alexsun.top` |
+| `ALLOWED_ORIGINS` | `https://liu-xueting.github.io,https://ting.alexsun.top` |
+
+> `ALLOWED_ORIGINS` 只填**协议 + 域名**，不带路径和末尾斜杠。浏览器发出的 `Origin` 头没有路径，写成 `https://liu-xueting.github.io/vitepress-summary/` 会让所有请求被 403 拒绝。
 
 3. 部署后访问 `GET https://<你的域名>/api/chat` 应返回 `{ ok: true, chunks: 991 }`。
 

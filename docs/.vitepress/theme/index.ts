@@ -6,6 +6,8 @@ import GitubBadge from '../components/GitubBadge.vue'
 import NpmBadge from '../components/NpmBadge.vue'
 import PypiBadge from '../components/PypiBadge.vue'
 import CratesBadge from '../components/CratesBadge.vue'
+import AskAI from './components/AskAI.vue'
+import Layout from './Layout.vue'
 // import TwoslashFloatingVue from '@shikijs/vitepress-twoslash/client'
 
 // Global imports for all pages
@@ -19,6 +21,8 @@ import '../styles/index.scss'
 
 export default <Theme>{
   extends: DefaultTheme,
+  // 通过 Layout 底部插槽挂载全局「问问 AI」组件
+  Layout,
   async enhanceApp({ app, router }) {
     enhanceAppWithTabs(app)
     // app.use(TwoslashFloatingVue)
@@ -47,6 +51,7 @@ export default <Theme>{
     app.component('NpmBadge', NpmBadge)
     app.component('PypiBadge', PypiBadge)
     app.component('CratesBadge', CratesBadge)
+    app.component('AskAI', AskAI)
   }
 }
 
@@ -54,6 +59,7 @@ declare global {
   interface ImportMeta {
     env: {
       SSR: string
+      VITE_RAG_API_URL?: string
     }
   }
 }

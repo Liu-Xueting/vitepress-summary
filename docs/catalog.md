@@ -23,7 +23,7 @@
 
 ## FACE
 
-- [协商缓存 & 强制缓存](./face/cache/)
+- [协商缓存 & 强制缓存](./face/cache1/)
 - [CSS](./face/css/)
 - [JavaScript](./face/javascript/)
 - [前端权限框架](./face/rbac/)

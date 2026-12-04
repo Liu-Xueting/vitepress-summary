@@ -126,6 +126,8 @@ export default withMermaid(<ThemeConfig>{
     lastmodDateOnly: true,
   },
   vite: {
+    // VitePress 的 root 是 docs/，环境变量文件放在仓库根目录
+    envDir: '..',
     plugins: [
       AutoSidebarPlugin({
         collapsed: false,

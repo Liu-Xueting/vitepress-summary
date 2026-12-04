@@ -32,6 +32,7 @@ npm run rag:build
 1. Vercel 新建项目，导入本仓库，根目录保持仓库根。
 2. 环境变量（Production）：
 
+
 | 变量 | 值 |
 | --- | --- |
 | `QWEN_API_KEY` | 你的密钥 |

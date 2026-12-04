@@ -30,6 +30,11 @@ dist-ssr
 *.sln
 *.sw?
 
+# Vercel
+.vercel
+
 # VitePress
 cache
 .temp
+.vercel
+.env*

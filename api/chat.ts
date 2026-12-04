@@ -113,10 +113,13 @@ function getOrigin(req: VercelRequest): string {
   return Array.isArray(o) ? (o[0] ?? '') : (o ?? '');
 }
 
+// 本地开发：允许任意端口的 localhost（Origin 由浏览器保证，外部站点无法伪造）
+const LOCAL_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
 function corsHeaders(origin: string): Record<string, string> | null {
   // 无 Origin（curl、服务端调用）放行，浏览器跨域必须命中白名单
   if (!origin) return {};
-  if (!ALLOWED_ORIGINS.includes(origin)) return null;
+  if (!LOCAL_ORIGIN.test(origin) && !ALLOWED_ORIGINS.includes(origin)) return null;
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'POST, OPTIONS',

@@ -392,8 +392,8 @@ function handleKeydown(e: KeyboardEvent) {
   z-index: 40;
   display: flex;
   flex-direction: column;
-  width: min(420px, calc(100vw - 32px));
-  height: min(70vh, 560px);
+  width: min(600px, calc(100vw - 48px));
+  height: min(82vh, 780px);
   overflow: hidden;
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
@@ -504,10 +504,10 @@ function handleKeydown(e: KeyboardEvent) {
 }
 
 .ask-ai-bubble {
-  max-width: 88%;
+  max-width: 78%;
   padding: 8px 12px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   word-break: break-word;
 }
@@ -757,7 +757,7 @@ function handleKeydown(e: KeyboardEvent) {
     right: 0;
     bottom: 0;
     width: 100%;
-    height: 88vh;
+    height: 92vh;
     border-radius: 16px 16px 0 0;
     border-bottom: 0;
   }

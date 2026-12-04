@@ -55,12 +55,14 @@ npm run rag:build
 ## 四、本地联调
 
 ```bash
-# 终端 1：跑 Vercel 函数（需要 vercel CLI）
-npx vercel dev --listen 3000
+# 终端 1：本地跑后端函数（不依赖 vercel CLI）
+npm run api:dev
 
 # 终端 2：跑文档站
 npm run dev
 ```
+
+> 不要用 `vercel dev`：它会接管前端构建，并且会按 Vercel 项目设置里的 Install Command 执行，容易出现 `'yarn' 不是内部或外部命令`。`api:dev` 直接以 Node 加载 `api/chat.ts`，行为与线上一致。
 
 ## 限流与成本
 

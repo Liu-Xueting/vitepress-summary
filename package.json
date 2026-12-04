@@ -28,9 +28,11 @@
     "dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "preview": "vitepress preview docs --port 3000",
-    "rag:build": "node scripts/rag/build-rag.mjs"
+    "rag:build": "node scripts/rag/build-rag.mjs",
+    "api:dev": "node --experimental-strip-types scripts/dev-api.mjs"
   },
   "type": "module",
+  "packageManager": "npm@10.9.2",
   "dependencies": {
     "@types/node": "^22.20.7"
   }

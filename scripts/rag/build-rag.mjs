@@ -22,7 +22,7 @@ const RAG_DIR = path.join(ROOT, 'rag');
 const INDEX_FILE = path.join(RAG_DIR, 'index.json');
 const VEC_FILE = path.join(RAG_DIR, 'vectors.f32.bin');
 
-const HOST = 'https://liu-xueting.github.io/vitepress-summary/';
+const HOST = 'https://liu-xueting.github.io';
 const BASE = '/vitepress-summary/';
 const DEFAULT_MODEL = 'qwen3.7-text-embedding-flash';
 const DEFAULT_BASE_URL = 'https://maas.qianwenaiapi.com/compatible-mode/v1';
@@ -30,6 +30,7 @@ const DIM = 1024;
 const MAX_CHUNK = 1200;      // 单块最大字符数
 const OVERLAP = 100;         // 超长切块时的重叠字符
 const MIN_CHUNK = 100;       // 低于此长度的块并入上一块
+const MIN_TEXT = 60;         // 低于此长度的块直接丢弃（目录页之类的噪声）
 const BATCH = 10;            // 每批调用条数
 const CONCURRENCY = 3;       // 最大并发
 
@@ -208,8 +209,8 @@ function chunkContent(text) {
       merged.push({ ...c });
     }
   }
-  // 纯空白块丢弃
-  return merged.filter((c) => c.text.trim());
+  // 纯空白块和过短的目录型噪声丢弃
+  return merged.filter((c) => c.text.trim().length >= MIN_TEXT);
 }
 
 // ---------- 主流程 ----------

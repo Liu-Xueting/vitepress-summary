@@ -10,7 +10,6 @@
     "@mdit/plugin-footnote": "^0.16.8",
     "@mdit/plugin-katex": "^0.16.7",
     "@mdit/plugin-tasklist": "^0.16.0",
-    "@types/node": "^22.13.10",
     "cytoscape": "^3.31.1",
     "cytoscape-cose-bilkent": "^4.1.0",
     "dayjs": "^1.11.13",
@@ -31,5 +30,8 @@
     "preview": "vitepress preview docs --port 3000",
     "rag:build": "node scripts/rag/build-rag.mjs"
   },
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@types/node": "^22.20.7"
+  }
 }

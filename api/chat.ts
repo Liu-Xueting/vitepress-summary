@@ -2,20 +2,27 @@
 // 仅使用 Node 内置模块与全局 fetch，无 npm 依赖
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { IncomingMessage, ServerResponse } from 'node:http';
 
-// ---- 最小请求/响应类型（不引入 @vercel/node） ----
-type JsonValue = string | number | boolean | null;
-
-interface VercelRequest extends IncomingMessage {
+// ---- 最小请求/响应类型：完全自包含，不继承 node:http ----
+// Vercel 构建时的类型检查不保证能解析 @types/node 的 http 声明，
+// 继承 ServerResponse 会让 setHeader / end / statusCode 全部丢失。
+interface VercelRequest {
   method?: string;
+  headers: Record<string, string | string[] | undefined>;
   query: Record<string, string | string[]>;
   body: unknown;
+  on(event: 'close', listener: () => void): void;
 }
 
-interface VercelResponse extends ServerResponse {
+interface VercelResponse {
+  statusCode: number;
+  headersSent: boolean;
+  setHeader(name: string, value: string | number | readonly string[]): void;
+  flushHeaders?: () => void;
+  write(chunk: string): boolean;
+  end(chunk?: string): void;
   status(code: number): VercelResponse;
-  json(data: Record<string, JsonValue | Record<string, unknown>>): VercelResponse;
+  json(data: unknown): VercelResponse;
 }
 
 export const config = { maxDuration: 60 };
